@@ -46,10 +46,10 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.4 }}
-        whileHover={{ y: -4 }}
+        whileHover={undefined}
       >
-        <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-border bg-muted shadow-sm transition-shadow duration-300 group-hover:shadow-lg">
-          <Link href={`/product/${product.slug}`} className="block h-full w-full">
+        <div className="relative aspect-[4/5] overflow-hidden border border-border/80 bg-muted">
+          <Link href={`/product/${product.slug}`} className="relative block h-full w-full">
             <Image
               src={product.images[0]}
               alt={product.name}
@@ -77,7 +77,7 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
           </Link>
 
           {hasDiscount && (
-            <Badge variant="sale" className="absolute left-3 top-3">
+            <Badge variant="sale" className="absolute left-3 top-3 rounded-none">
               -{discountPercent}%
             </Badge>
           )}
@@ -91,7 +91,7 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
             <Button
               variant="secondary"
               size="icon"
-              className="h-9 w-9 rounded-full shadow-sm transition-transform hover:scale-110"
+              className="h-9 w-9 rounded-none border border-border"
               onClick={() => toggleWishlist(product.id)}
               aria-label={inWishlist ? "Remove from wishlist" : "Add to wishlist"}
             >
@@ -100,7 +100,7 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
             <Button
               variant="secondary"
               size="icon"
-              className="h-9 w-9 rounded-full shadow-sm transition-transform hover:scale-110"
+              className="h-9 w-9 rounded-none border border-border"
               onClick={() => setQuickViewOpen(true)}
               aria-label="Quick view"
             >
@@ -131,7 +131,7 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
 
         <div className="mt-4 flex flex-1 flex-col gap-1.5">
           <Link href={`/product/${product.slug}`}>
-            <h3 className="text-sm font-medium leading-snug text-foreground transition-colors hover:text-primary line-clamp-2">
+            <h3 className="text-sm font-medium leading-snug text-foreground transition-colors hover:text-accent line-clamp-2">
               {product.name}
             </h3>
           </Link>
@@ -140,11 +140,11 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
           <div className="mt-auto flex items-center gap-2">
             {hasDiscount ? (
               <>
-                <span className="text-sm font-semibold text-accent">{formatPrice(product.salePrice!)}</span>
+                <span className="text-base font-medium text-accent">{formatPrice(product.salePrice!)}</span>
                 <span className="text-sm text-muted-foreground line-through">{formatPrice(product.price)}</span>
               </>
             ) : (
-              <span className="text-sm font-semibold text-foreground">{formatPrice(product.price)}</span>
+              <span className="text-base font-medium text-foreground">{formatPrice(product.price)}</span>
             )}
           </div>
         </div>

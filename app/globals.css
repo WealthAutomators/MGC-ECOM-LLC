@@ -1,19 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafafa;
-  --foreground: #1f2937;
-  --primary: #7c3aed;
-  --primary-foreground: #ffffff;
-  --accent: #f59e0b;
+  --background: #f6f3ee;
+  --foreground: #1c1f24;
+  --primary: #1c1f24;
+  --primary-foreground: #f6f3ee;
+  --accent: #b4532a;
   --accent-foreground: #ffffff;
-  --pink: #ec4899;
-  --muted: #f3f4f6;
-  --muted-foreground: #6b7280;
-  --border: #e5e7eb;
-  --ring: #7c3aed;
+  --muted: #ebe6de;
+  --muted-foreground: #5c656e;
+  --border: #d9d4cb;
+  --ring: #b4532a;
   --card: #ffffff;
-  --radius: 12px;
+  --ivory: #f6f3ee;
+  --mist: #e7ecef;
+  --sage: #7f8f82;
+  --steel: #8a9198;
+  --graphite: #2c3238;
+  --radius: 2px;
 }
 
 @theme inline {
@@ -23,21 +27,41 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-pink: var(--pink);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
   --color-card: var(--card);
-  --font-sans: var(--font-inter);
-  --radius-lg: 12px;
-  --radius-xl: 12px;
+  --color-ivory: var(--ivory);
+  --color-mist: var(--mist);
+  --color-sage: var(--sage);
+  --color-steel: var(--steel);
+  --color-graphite: var(--graphite);
+  --font-sans: var(--font-source-sans);
+  --font-serif: var(--font-newsreader);
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-md: 2px;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-source-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.font-serif {
+  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 @keyframes accordion-down {
@@ -62,10 +86,16 @@ body {
   margin-top: 1rem;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-body {
-  overflow-x: hidden;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -4,65 +4,50 @@ import Image from "next/image";
 import Link from "next/link";
 import { categories } from "@/data/categories";
 import { Container } from "@/components/ui/container";
-import { SectionHeading } from "@/components/ui/section-heading";
 
 const homepageCategorySlugs = [
-  "electronics",
-  "home-kitchen",
-  "bathroom",
-  "educational-toys",
-  "pet-supplies",
-  "beauty",
-  "sports-outdoors",
-  "office-supplies",
-  "fashion-accessories",
-  "baby-products",
-];
-
-const gradientOverlays = [
-  "from-violet-600/80 to-purple-900/60",
-  "from-amber-500/80 to-orange-600/60",
-  "from-pink-500/80 to-rose-600/60",
-  "from-blue-500/80 to-indigo-600/60",
-  "from-emerald-500/80 to-teal-600/60",
-  "from-fuchsia-500/80 to-purple-600/60",
-  "from-cyan-500/80 to-blue-600/60",
-  "from-orange-500/80 to-red-500/60",
-  "from-rose-500/80 to-pink-600/60",
-  "from-lime-500/80 to-green-600/60",
+  "home",
+  "kitchen-dining",
+  "outdoor-living",
+  "travel",
+  "workspace",
+  "gifts",
 ];
 
 export function CategoryCarousel() {
-  const homepageCategories = categories.filter((c) => homepageCategorySlugs.includes(c.slug));
+  const tiles = categories.filter((c) => homepageCategorySlugs.includes(c.slug));
 
   return (
-    <section className="py-8 md:py-10">
+    <section className="border-b border-border bg-card py-16 md:py-20">
       <Container>
-        <SectionHeading title="Shop by Category" centered />
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 lg:gap-5">
-          {homepageCategories.map((category, index) => (
+        <div className="mb-10 flex items-end justify-between gap-6">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">Shop by category</p>
+            <h2 className="mt-2 font-serif text-3xl tracking-tight md:text-4xl">Find your room.</h2>
+          </div>
+          <Link href="/categories" className="hidden text-sm text-accent hover:underline md:inline">
+            All collections
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-6">
+          {tiles.map((category) => (
             <Link
               key={category.id}
               href={`/categories/${category.slug}`}
-              className="group relative overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              className="group relative overflow-hidden bg-muted"
             >
-              <div className="relative aspect-[4/3] overflow-hidden">
+              <div className="relative aspect-[3/4]">
                 <Image
                   src={category.image}
                   alt={category.name}
                   fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  sizes="(max-width: 768px) 50vw, 20vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  sizes="(max-width: 768px) 50vw, 16vw"
                 />
-                <div
-                  className={`absolute inset-0 bg-gradient-to-t ${gradientOverlays[index % gradientOverlays.length]} opacity-0 transition-opacity duration-300 group-hover:opacity-100`}
-                />
-                <div className="absolute inset-0 flex items-end p-4">
-                  <span className="text-sm font-semibold text-white drop-shadow-md transition-transform duration-300 group-hover:translate-y-0 md:text-base">
-                    {category.name}
-                  </span>
+                <div className="absolute inset-0 bg-gradient-to-t from-graphite/80 via-graphite/10 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-4">
+                  <span className="text-sm font-medium text-white md:text-base">{category.name}</span>
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
               </div>
             </Link>
           ))}
