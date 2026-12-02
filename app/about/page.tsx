@@ -37,9 +37,7 @@ export default function AboutPage() {
             <p className="mt-4">
               {company.name}
               <br />
-              {company.address.street}
               <br />
-              {company.address.city}, {company.address.state} {company.address.zip}
             </p>
           </PageSection>
         </div>

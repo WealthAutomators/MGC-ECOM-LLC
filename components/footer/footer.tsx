@@ -14,10 +14,6 @@ export function Footer() {
             <p className="font-serif text-2xl tracking-tight">{company.name}</p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70">{company.description}</p>
             <div className="mt-6 text-sm leading-relaxed text-white/70">
-              <p>{company.address.street}</p>
-              <p>
-                {company.address.city}, {company.address.state} {company.address.zip}
-              </p>
               <a href={`mailto:${company.email}`} className="mt-3 inline-block text-white transition-colors hover:text-white/80">
                 {company.email}
               </a>
