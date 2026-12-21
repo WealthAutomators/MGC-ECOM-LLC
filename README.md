@@ -32,6 +32,4 @@ Checkout and account login remain demo functionality.
 ## Company
 
 MGC ECOM LLC  
-33516 MELDRUM ST  
-CHESTERFIELD, MI 48047  
 MGCECOMLLC@Gmail.com
